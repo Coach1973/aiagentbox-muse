@@ -20,7 +20,7 @@ h1,h2,h3,h4{line-height:1.4;word-break:keep-all;line-break:strict}
 h2{font-size:44px;font-weight:900;letter-spacing:.02em}
 h3{font-size:28px;font-weight:900}
 p{margin:0 0 14px}
-section{padding:96px 20px}
+section{padding:76px 20px}
 .wrap{max-width:1180px;margin:0 auto}
 .eyebrow{display:inline-block;font-size:20px;font-weight:900;letter-spacing:.18em;color:var(--teal-d);background:#e2f6f3;border:1px solid #bfe9e4;padding:8px 18px;border-radius:999px;margin-bottom:20px}
 .lead{font-size:24px;color:var(--mut);max-width:860px}
@@ -84,7 +84,8 @@ section{padding:96px 20px}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,42,67,.14)}
 .card .ic{font-size:44px;line-height:1;margin-bottom:14px}
 .card h3{margin-bottom:10px}
-.card p{color:var(--mut);font-size:22px}
+.grid4 .card h3{font-size:26px}
+.card p{color:var(--mut);font-size:22px;text-wrap:pretty}
 .card .go{display:inline-block;margin-top:14px;font-weight:900;font-size:22px}
 .num{font-size:52px;font-weight:900;color:var(--teal);line-height:1}
 .num small{font-size:24px;color:var(--mut);font-weight:700}
@@ -113,8 +114,8 @@ section{padding:96px 20px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
 .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative}
 .step b.n{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font-size:24px;margin-bottom:12px}
-.step h4{font-size:24px;margin-bottom:8px}
-.step p{color:var(--mut);font-size:21px;margin:0}
+.step h4{font-size:24px;margin-bottom:8px;color:var(--ink)}
+.step p{color:var(--mut);font-size:21px;margin:0;text-wrap:pretty}
 .step .arr{position:absolute;right:-14px;top:50%;font-size:28px;color:var(--teal);z-index:2}
 @media(max-width:900px){.step .arr{display:none}}
 /* 十種工作 */
@@ -124,10 +125,10 @@ section{padding:96px 20px}
 .job-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px 36px;box-shadow:0 10px 34px rgba(16,42,67,.08)}
 .job-box h3{font-size:30px;margin-bottom:6px}
 .job-box .pain{color:#8a3b2e;background:#fdf0ee;border-left:6px solid #d96a57;padding:14px 18px;border-radius:10px;font-size:22px;margin:16px 0 24px}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
-.flow span{flex:1 1 150px;background:#eef4f7;border:1px solid var(--line);border-radius:14px;padding:16px 14px;font-size:21px;font-weight:700;text-align:center}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow span{background:#eef4f7;border:1px solid var(--line);border-radius:14px;padding:18px 16px;font-size:21px;font-weight:700;text-align:left;color:var(--ink)}
 .flow span b{display:block;color:var(--teal-d);font-size:20px;margin-bottom:4px}
-.flow i{flex:0 0 auto;align-self:center;color:var(--teal);font-style:normal;font-size:26px;font-weight:900}
+.flow i{display:none}
 /* 價格 */
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .price{background:#fff;border:2px solid var(--line);border-radius:26px;padding:38px 30px;text-align:center;position:relative}
@@ -145,8 +146,8 @@ section{padding:96px 20px}
 .demo-tag{display:inline-block;background:#c0392b;color:#fff;font-size:20px;font-weight:900;border-radius:8px;padding:6px 14px;margin-bottom:12px}
 .demo-note{background:#fdf0ee;border:1px solid #f0c4bc;border-radius:16px;padding:20px 24px;font-size:22px;margin:0 auto 36px;max-width:900px;text-align:center}
 /* 比較表 */
-.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:22px}
-.compare th,.compare td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:22px;color:var(--ink)}
+.compare th,.compare td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink)}
 .compare th{background:var(--navy);color:#fff;font-size:22px}
 .compare tr:last-child td{border-bottom:0}
 .compare td:first-child{font-weight:900;white-space:nowrap}
@@ -192,6 +193,7 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
   .nav-in{gap:12px;padding:12px 14px}
   .nav-cta .btn{padding:9px 16px;font-size:20px;white-space:nowrap}
   .grid4,.grid3,.grid2,.steps,.price-grid,.foot-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
   .btn{white-space:normal;text-align:center;line-height:1.5}
   .hero-cta{flex-direction:column}
   .hero-cta .btn{width:100%}
