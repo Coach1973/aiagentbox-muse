@@ -979,10 +979,11 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
   /* 段落導覽小圓點（⑲）：程式讀本頁各段標題自己長出來 */
   var dotNav=document.getElementById("dotNav");
   var dotSecs=[].slice.call(document.querySelectorAll("section"));
+  var DOT_SHORT=["開場","資料收好","七個工具","四種用法","十種工作","專業領域","訂閱價格","加購","示範頁","為什麼是盒子","常見問題","結尾"];
   dotSecs.forEach(function(sec,i){
     if(!sec.id){sec.id="sec-"+i}
     var h=sec.querySelector("h1,h2");
-    var label=h?h.textContent.replace(/\s+/g," ").trim():"第 "+(i+1)+" 段";
+    var label=DOT_SHORT[i]||(h?h.textContent.replace(/\s+/g," ").trim().slice(0,6):"第 "+(i+1)+" 段");
     var b=document.createElement("button");
     b.type="button";
     b.setAttribute("aria-label",label);b.title=label;
