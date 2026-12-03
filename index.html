@@ -104,6 +104,71 @@ section{padding:76px 20px}
 .tools .card:nth-child(5)::before{background:var(--amber)}
 .tag-free{display:inline-block;font-size:20px;font-weight:900;color:#0a7a5c;background:#dff5ef;border-radius:999px;padding:4px 14px;margin-bottom:10px}
 .tag-pay{display:inline-block;font-size:20px;font-weight:900;color:#8a5a00;background:#fdf0d3;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+/* 七工具 SVG 小圖示（㉘：純 SVG＋CSS，速度只用 --spd 一個變數；未喚醒前靜止） */
+:root{--spd:2.6s}
+.tools .card .ic{color:var(--teal-d)}
+.tools .card .ic svg{width:64px;height:64px;display:block}
+.tools .card .ic svg .draw{stroke-dasharray:34}
+#tools.icons-on svg .needle{transform-box:fill-box;transform-origin:center;animation:icSpin calc(var(--spd)*3) linear infinite}
+#tools.icons-on svg .piece{transform-box:fill-box;transform-origin:center;animation:icHop calc(var(--spd)*2) ease-in-out infinite}
+#tools.icons-on svg .coin{transform-box:fill-box;transform-origin:center;animation:icBounce var(--spd) ease-in-out infinite}
+#tools.icons-on svg .draw{animation:icDraw calc(var(--spd)*1.5) ease-in-out infinite}
+#tools.icons-on svg .door{transform-box:fill-box;transform-origin:center;animation:icSlide var(--spd) ease-in-out infinite alternate}
+#tools.icons-on svg .wave{animation:icWave var(--spd) ease-in-out infinite}
+#tools.icons-on svg .w2{animation-delay:calc(var(--spd)*.18)}
+#tools.icons-on svg .w3{animation-delay:calc(var(--spd)*.36)}
+#tools.icons-on svg .heart{transform-box:fill-box;transform-origin:center;animation:icBeat var(--spd) ease-in-out infinite}
+#tools.icons-on svg .lamp{animation:icPulse var(--spd) ease-in-out infinite}
+@keyframes icSpin{to{transform:rotate(360deg)}}
+@keyframes icHop{0%,100%{transform:translate(0,0)}25%{transform:translate(15px,0)}50%{transform:translate(15px,15px)}75%{transform:translate(0,15px)}}
+@keyframes icBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes icDraw{0%{stroke-dashoffset:34}55%,100%{stroke-dashoffset:0}}
+@keyframes icSlide{0%{transform:translateX(0)}100%{transform:translateX(9px)}}
+@keyframes icWave{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes icBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.28)}45%{transform:scale(.92)}60%{transform:scale(1.14)}}
+@keyframes icPulse{0%,100%{opacity:.35}50%{opacity:1}}
+/* 七工具抽獎轉盤（⑱㉕㉙㉘）：重特效第一次互動才初始化（㉕）；手機版縮小但可轉 */
+.tool-wheel-ui{display:none;margin-top:48px}
+#tools.wheel-on .tool-wheel-ui{display:block}
+#tools.wheel-on .tools-grid{display:none}
+.tw-stage{--twr:240px;position:relative;width:calc(var(--twr)*2);height:calc(var(--twr)*2);margin:0 auto;touch-action:pan-y}
+.tw-wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 18px 44px rgba(16,42,67,.25);will-change:transform;cursor:grab}
+.tw-wheel.dragging{cursor:grabbing}
+.tw-label{position:absolute;left:50%;top:50%;width:calc(var(--twr)*.66);text-align:center;color:#fff;font-size:20px;font-weight:900;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+.tw-label .tw-ic{display:flex;justify-content:center;margin-bottom:6px}
+.tw-label .tw-ic svg{width:38px;height:38px;display:block}
+.tw-label span{display:block;white-space:nowrap}
+.tw-label.dark-t{color:#241a05;text-shadow:none}
+.tw-pointer{position:absolute;left:50%;top:-14px;margin-left:-16px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:26px solid var(--red);z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.tw-hub{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;font-size:30px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:2;font-family:inherit}
+.tw-hub:hover{background:#12304e}
+.tw-hub:disabled{opacity:.6;cursor:default}
+.tw-bar{max-width:480px;margin:26px auto 0;text-align:center}
+.tw-prog{height:4px;background:#dbe4ec;border-radius:999px;overflow:hidden}
+.tw-prog i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px}
+.tw-bar.manual .tw-prog{opacity:0}
+.tw-hint{font-size:20px;color:var(--mut);margin-top:14px}
+.sound-toggle{font-size:20px;font-weight:900;padding:10px 22px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-d);cursor:pointer;margin-top:14px;font-family:inherit}
+.tool-detail{max-width:640px;margin:36px auto 0}
+.tool-detail .card{box-shadow:0 18px 44px rgba(16,42,67,.14);animation:fadeUp .5s ease}
+@media(max-width:640px){.tw-stage{--twr:165px}.tw-hub{width:76px;height:76px;margin:-38px 0 0 -38px;font-size:24px}.tw-label .tw-ic svg{width:30px;height:30px}}
+/* 段落導覽小圓點（⑲）：程式讀本頁各段標題長出來；桌機版右側，手機版不顯示 */
+.dot-nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:12px}
+.dot-nav button{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal-d);background:rgba(255,255,255,.75);cursor:pointer;padding:0;transition:background .3s,transform .3s}
+.dot-nav button.on{background:var(--teal);transform:scale(1.35)}
+@media(max-width:900px){.dot-nav{display:none}}
+/* 十種工作輪盤 */
+.wheel-wrap{max-width:640px;margin:44px auto 0;text-align:center;overflow:hidden;padding-top:16px}
+.wheel-stage{--wr:220px;position:relative;width:calc(var(--wr)*2);height:calc(var(--wr)*2);margin:0 auto}
+.wheel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -18deg,#0fb5a6 0 36deg,#0a1628 36deg 72deg,#f2a93b 72deg 108deg,#0a8a7e 108deg 144deg,#14486b 144deg 180deg,#0fb5a6 180deg 216deg,#0a1628 216deg 252deg,#f2a93b 252deg 288deg,#0a8a7e 288deg 324deg,#14486b 324deg 360deg);box-shadow:0 18px 44px rgba(16,42,67,.25);border:6px solid #fff;will-change:transform}
+.wheel-label{position:absolute;left:50%;top:50%;width:calc(var(--wr)*.72);text-align:center;color:#fff;font-size:20px;font-weight:900;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+.wheel-label span{display:block;white-space:nowrap}
+.wheel-label.dark-t{color:#241a05;text-shadow:none}
+.wheel-hub{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:2}
+.wheel-pointer{position:absolute;left:50%;top:-14px;margin-left:-16px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:26px solid var(--red);z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.wheel-result{font-size:22px;font-weight:900;margin:22px 0 0;min-height:38px;color:var(--ink)}
+#jobs.spinning .job-chip{pointer-events:none;opacity:.6}
+@media(max-width:640px){.wheel-stage{--wr:165px}.wheel-hub{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:22px}}
 /* 頁籤 */
 .tabs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:36px 0 28px}
 .tab{font-size:22px;font-weight:900;padding:14px 26px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-d);cursor:pointer;white-space:nowrap}
@@ -216,12 +281,13 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
 }
 </style>
 </head>
-<body>
+<body id="top">
+<nav class="dot-nav" id="dotNav" aria-label="段落導覽"></nav>
 <div class="progress" id="progress"></div>
 <!-- 判定：網頁＝B（理由：行銷網頁） -->
 <header class="nav">
   <div class="nav-in">
-    <a class="logo" href="https://aiagentbox.top/" style="text-decoration:none">盒裝<b>特助</b><span>地端人工智慧・私有開源</span></a>
+    <a class="logo" href="#top" style="text-decoration:none">盒裝<b>特助</b><span>地端人工智慧・私有開源</span></a>
     <nav class="nav-links" aria-label="主選單">
       <a href="#tools">七個工具</a>
       <a href="#uses">四種用法</a>
@@ -282,7 +348,7 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
     <div class="card reveal"><div class="ic">📶</div><h3>離線斷網仍可用</h3><p>需要上網的功能才走網路，斷網仍可用。盒子壞了怎麼辦、資料還在嗎，詳情看原頁第二頁。</p></div>
   </div>
   <div class="wrap center" style="margin-top:40px">
-    <a class="btn btn-line" href="https://aiagentbox.top/why.html">看第二頁：盒子與雲端 AI 的 20 個不同 →</a>
+    <a class="btn btn-line" href="https://event.bymyway.com/curated/aiagentbox-why-muse/">看第二頁：盒子與雲端 AI 的 20 個不同 →</a>
   </div>
 </section>
 
@@ -293,14 +359,27 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
     <h2>下面七個按鈕就是七件事<br>點哪個，就直接進哪個功能</h2>
     <p class="lead">不用再從選單裡找。買回家就能用，不用自己架站。</p>
   </div>
-  <div class="wrap grid3" style="margin-top:48px">
-    <div class="card reveal"><span class="tag-pay">知天命訂閱制</span><div class="ic">🔮</div><h3>知天命</h3><p>答案是用算的，不是用猜的。八字、紫微、流年、合盤、命名、測字、塔羅、擇日，點開先算再講。</p><a class="go" href="https://aiagentbox.top/ztm">知天命 · 點開，答案先用算的 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🧭</div><h3>運籌帷幄</h3><p>接不接這個案子？該不該漲價？把問題丟進去，幾位主管幕僚各自報告，收成一張你看得懂、能照著做的執行表。</p><a class="go" href="https://aiagentbox.top/router/weiwo/">運籌帷幄 · 看懂局，再動手 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🧾</div><h3>記帳</h3><p>拍照就入帳、發票自動對獎。內建生意科目，月底不用翻抽屜找收據，生意帳與家用帳分開。</p><a class="go" href="https://aiagentbox.top/book/">記帳 · 賺多少、花多少，一眼看懂 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">💳</div><h3>電子名片</h3><p>一句話講清楚你是誰。一按就存進客人手機，名單留在自己手裡，邀請碼看得出誰幫你帶客。</p><a class="go" href="https://aiagentbox.top/router/elect/">電子名片 · 一按就存進手機 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🏠</div><h3>一頁門面</h3><p>一頁就夠：服務項目、價位、案例、預約鍵、營業資訊，手機上看剛剛好。客人搜你時，有門面頁的你直接贏。</p><a class="go" href="https://aiagentbox.top/shop/">一頁門面 · 一頁講清楚、讓人買得到 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">📣</div><h3>互動式廣告</h3><p>點得到、問得到、留得下。客人點進來自己問、自己留聯絡，廣告不再是看完就走。</p><a class="go" href="https://aiagentbox.top/ad/">互動式廣告 · 點進來就留得下 →</a></div>
-    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🤝</div><h3>代理式 CRM</h3><p>客人的事，盒子幫你記。誰來過、要什麼、該提醒什麼，盒子記得比你久。</p><a class="go" href="https://aiagentbox.top/manage/agentic/">代理式 CRM · 老客人盒子幫你顧 →</a></div>
+  <div class="wrap grid3 tools-grid" id="toolsGrid" style="margin-top:48px">
+    <div class="card reveal"><span class="tag-pay">知天命訂閱制</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5"/><g class="needle"><path d="M32 14l5 18-5 18-5-18z" fill="currentColor" stroke="none"/></g><circle cx="32" cy="32" r="3.5" fill="currentColor" stroke="none"/></svg></div><h3>知天命</h3><p>答案是用算的，不是用猜的。八字、紫微、流年、合盤、命名、測字、塔羅、擇日，點開先算再講。</p><a class="go" href="https://aiagentbox.top/ztm">知天命 · 點開，答案先用算的 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="44" rx="6"/><path d="M10 25h44M10 40h44M25 10v44M40 10v44"/><circle class="piece" cx="25" cy="25" r="5" fill="currentColor" stroke="none"/></svg></div><h3>運籌帷幄</h3><p>接不接這個案子？該不該漲價？把問題丟進去，幾位主管幕僚各自報告，收成一張你看得懂、能照著做的執行表。</p><a class="go" href="https://aiagentbox.top/router/weiwo/">運籌帷幄 · 看懂局，再動手 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h28v46l-4-4-4 4-4-4-4 4-4-4-4 4-4-4z"/><path d="M24 16h16M24 24h16M24 32h10"/><circle class="coin" cx="47" cy="47" r="7" fill="currentColor" stroke="none"/></svg></div><h3>記帳</h3><p>拍照就入帳、發票自動對獎。內建生意科目，月底不用翻抽屜找收據，生意帳與家用帳分開。</p><a class="go" href="https://aiagentbox.top/book/">記帳 · 賺多少、花多少，一眼看懂 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="6"/><circle cx="22" cy="27" r="6"/><path d="M34 23h12M34 31h12"/><path class="draw" d="M16 41h32"/></svg></div><h3>電子名片</h3><p>一句話講清楚你是誰。一按就存進客人手機，名單留在自己手裡，邀請碼看得出誰幫你帶客。</p><a class="go" href="https://aiagentbox.top/router/elect/">電子名片 · 一按就存進手機 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h48M10 28l4-12h36l4 12"/><path d="M14 28v22M50 28v22M14 50h36"/><path class="door" d="M28 50V36h8v14"/><circle class="lamp" cx="32" cy="8" r="3" fill="currentColor" stroke="none"/></svg></div><h3>一頁門面</h3><p>一頁就夠：服務項目、價位、案例、預約鍵、營業資訊，手機上看剛剛好。客人搜你時，有門面頁的你直接贏。</p><a class="go" href="https://aiagentbox.top/shop/">一頁門面 · 一頁講清楚、讓人買得到 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26v12h8l20 10V16L16 26z" fill="currentColor" stroke="none"/><path class="wave" d="M42 24a10 10 0 0 1 0 16"/><path class="wave w2" d="M48 19a17 17 0 0 1 0 26"/><path class="wave w3" d="M54 14a24 24 0 0 1 0 36"/></svg></div><h3>互動式廣告</h3><p>點得到、問得到、留得下。客人點進來自己問、自己留聯絡，廣告不再是看完就走。</p><a class="go" href="https://aiagentbox.top/ad/">互動式廣告 · 點進來就留得下 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="36" height="44" rx="6"/><path d="M22 10a10 10 0 0 1 20 0"/><path d="M20 26h20M20 34h12"/><path class="heart" d="M48 46l-5.5-5.5a3.2 3.2 0 0 1 4.5-4.5l1 1 1-1a3.2 3.2 0 0 1 4.5 4.5z" fill="currentColor" stroke="none"/></svg></div><h3>代理式 CRM</h3><p>客人的事，盒子幫你記。誰來過、要什麼、該提醒什麼，盒子記得比你久。</p><a class="go" href="https://aiagentbox.top/manage/agentic/">代理式 CRM · 老客人盒子幫你顧 →</a></div>
+  </div>
+  <div class="tool-wheel-ui" id="toolWheelUi">
+    <div class="tw-stage" id="toolStage">
+      <div class="tw-pointer" aria-hidden="true"></div>
+      <div class="tw-wheel" id="toolWheel"></div>
+      <button class="tw-hub" id="toolSpinBtn" type="button">轉！</button>
+    </div>
+    <div class="tw-bar" id="toolBar">
+      <div class="tw-prog" aria-hidden="true"><i id="toolProg"></i></div>
+      <p class="tw-hint">按中間「轉！」隨機抽一個工具，也可以直接點輪盤上的格子，或左右拖著轉</p>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">音效：開</button>
+    </div>
+    <div class="tool-detail" id="toolDetail"></div>
   </div>
   <div class="wrap center reveal" style="margin-top:36px">
     <p style="font-size:22px;color:var(--mut)">七個工具裡，只有知天命是訂閱制；其他六項工具免費使用。</p>
@@ -376,6 +455,15 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
     <p class="lead">每一段六項功能都用上，順序也一樣：互動式廣告引流 → 一頁門面自己看 → 電子名片留下聯絡 → 運籌帷幄上場前演練 → 知天命挑時機 → 記帳收帳。點一個職業，看它的六步。</p>
   </div>
   <div class="wrap">
+    <div class="wheel-wrap reveal">
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel" id="jobWheel"></div>
+        <div class="wheel-hub" aria-hidden="true">轉</div>
+      </div>
+      <button class="btn btn-amber" id="spinBtn" type="button">轉一下</button>
+      <p class="wheel-result" id="wheelResult" aria-live="polite">按「轉一下」，輪盤幫你挑一個職業</p>
+    </div>
     <div class="job-chips" id="jobChips" role="tablist" aria-label="十種個人工作"></div>
     <div class="job-box" id="jobBox">
       <h3 id="jobTitle">保險業務</h3>
@@ -516,7 +604,7 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
     </table>
   </div>
   <div class="wrap center" style="margin-top:36px">
-    <a class="btn btn-amber" href="https://aiagentbox.top/why.html">看完整 20 項對照表 →</a>
+    <a class="btn btn-amber" href="https://event.bymyway.com/curated/aiagentbox-why-muse/">看完整 20 項對照表 →</a>
   </div>
 </section>
 
@@ -570,7 +658,7 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
       </div>
       <div>
         <h4>認識盒裝特助</h4>
-        <a href="https://aiagentbox.top/why.html">第二頁：為什麼是盒子</a>
+        <a href="https://event.bymyway.com/curated/aiagentbox-why-muse/">第二頁：為什麼是盒子</a>
         <a href="https://aiagentbox.top/purchase.html">第五頁：價格與購買</a>
         <a href="https://aiagentbox.top/check.html">八維評測</a>
         <a href="https://aiagentbox.top/spec.html">AI 會讀會寫，但不能背書</a>
@@ -594,6 +682,7 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
 <script>
 (function(){
   "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* 四種用法頁籤 */
   var tabs=document.querySelectorAll(".tab");
   tabs.forEach(function(t){t.addEventListener("click",function(){
@@ -644,6 +733,274 @@ footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
   }
   swM.addEventListener("click",function(){setBill(false)});
   swY.addEventListener("click",function(){setBill(true)});
+  /* 十種工作輪盤 */
+  var WHEEL_LINES=[["保險業務"],["傳直銷／","組織行銷"],["房產仲介"],["汽車／","機車業務"],["里長／","候選人"],["命理師／","身心靈老師"],["補習班老師","・家教"],["美髮／美甲","／造型師"],["水電／裝修","／工程行"],["團購主／","代購"]];
+  var WHEEL_COLORS=["#0fb5a6","#0a1628","#f2a93b","#0a8a7e","#14486b"];
+  var wheel=document.getElementById("jobWheel"),spinBtn=document.getElementById("spinBtn"),
+      wheelResult=document.getElementById("wheelResult"),jobsSec=document.getElementById("jobs");
+  JOBS.forEach(function(j,i){
+    var lab=document.createElement("div");
+    lab.className="wheel-label"+(WHEEL_COLORS[i%5]==="#f2a93b"?" dark-t":"");
+    lab.style.transform="translate(-50%,-50%) rotate("+(i*36)+"deg) translateY(calc(var(--wr)*-.68))";
+    WHEEL_LINES[i].forEach(function(t){var s=document.createElement("span");s.textContent=t;lab.appendChild(s)});
+    wheel.appendChild(lab);
+  });
+  var wheelRot=0,wheelSpinning=false;
+  function wheelSpin(){
+    if(wheelSpinning)return;
+    var t=Math.floor(Math.random()*10),done=false;
+    wheelSpinning=true;spinBtn.disabled=true;jobsSec.classList.add("spinning");
+    wheelResult.textContent="轉動中……";
+    function finish(){
+      if(done)return;done=true;
+      wheelSpinning=false;spinBtn.disabled=false;jobsSec.classList.remove("spinning");
+      renderJob(t);
+      wheelResult.textContent="轉到："+JOBS[t].t;
+    }
+    var d=(((-t*36)-wheelRot)%360+360)%360;
+    var fin=wheelRot+1800+d;
+    if(reduced){
+      wheel.style.transition="none";
+      wheel.style.transform="rotate("+fin+"deg)";
+      wheelRot=fin%360;finish();
+    }else{
+      wheel.style.transition="transform 4.5s cubic-bezier(.12,.75,.08,1)";
+      wheel.style.transform="rotate("+fin+"deg)";
+      var onEnd=function(ev){
+        if(ev.propertyName!=="transform")return;
+        wheel.removeEventListener("transitionend",onEnd);
+        wheel.style.transition="none";
+        wheel.style.transform="rotate("+(fin%360)+"deg)";
+        wheelRot=fin%360;finish();
+      };
+      wheel.addEventListener("transitionend",onEnd);
+      setTimeout(finish,5200);
+    }
+  }
+  spinBtn.addEventListener("click",wheelSpin);
+  /* 七工具抽獎轉盤（⑱㉕㉙㉘）＋音效：第一次互動才初始化（㉕） */
+  var toolsSec=document.getElementById("tools"),toolsGrid=document.getElementById("toolsGrid"),
+      twUi=document.getElementById("toolWheelUi"),twStage=document.getElementById("toolStage"),
+      twWheel=document.getElementById("toolWheel"),twSpin=document.getElementById("toolSpinBtn"),
+      twProg=document.getElementById("toolProg"),twBar=document.getElementById("toolBar"),
+      twDetail=document.getElementById("toolDetail"),twToggle=document.getElementById("soundToggle");
+  var TW_STEP=360/7,TW_COLORS=["#0fb5a6","#0a1628","#f2a93b","#0a8a7e","#14486b","#0fb5a6","#0a1628"];
+  var twInitDone=false,twActive=0,twRot=0,twTimer=null,twCycleStart=0,twPaused=false,
+      twManual=false,twSpinning=false,twDrag=null,twJustDragged=false,twSoundOn=true,
+      twAudio=null,twStash=null,twRaf=null,twCards=[];
+  function twShow(i){
+    twActive=((i%7)+7)%7;
+    var cur=twDetail.querySelector(".card");
+    if(cur){twStash.appendChild(cur)}
+    twDetail.appendChild(twCards[twActive]);
+  }
+  function twRotateTo(i,animate){
+    var target=-(((i%7)+7)%7)*TW_STEP;
+    var delta=((target-twRot)%360+540)%360-180;
+    twRot+=delta;
+    twWheel.style.transition=(!animate||reduced)?"none":"transform .8s cubic-bezier(.25,.7,.3,1)";
+    twWheel.style.transform="rotate("+twRot+"deg)";
+    twShow(i);
+  }
+  function twBarStart(dur){
+    twProg.style.transition="none";twProg.style.width="0%";
+    void twProg.offsetWidth;
+    twProg.style.transition="width "+dur+"ms linear";twProg.style.width="100%";
+  }
+  function twBarFreeze(){
+    var w=getComputedStyle(twProg).width;
+    twProg.style.transition="none";twProg.style.width=w;
+  }
+  function twSchedule(delay){
+    twCycleStart=Date.now();
+    twTimer=setTimeout(function(){twRotateTo(twActive+1,true);twSchedule(4000)},delay);
+    twBarStart(delay);
+  }
+  function twPause(){
+    if(twManual||!twTimer)return;
+    clearTimeout(twTimer);twTimer=null;twPaused=true;twBarFreeze();
+  }
+  function twResume(){
+    if(twManual||!twPaused||!twInitDone)return;
+    var elapsed=Date.now()-twCycleStart,remain=Math.max(600,4000-elapsed);
+    twPaused=false;
+    twCycleStart=Date.now()-(4000-remain);
+    twTimer=setTimeout(function(){twRotateTo(twActive+1,true);twSchedule(4000)},remain);
+    twProg.style.transition="width "+remain+"ms linear";twProg.style.width="100%";
+  }
+  function twManualMode(){
+    if(twManual)return;
+    twManual=true;
+    if(twTimer){clearTimeout(twTimer);twTimer=null}
+    twBar.classList.add("manual");
+  }
+  function twTick(){
+    if(!twSoundOn||!twAudio)return;
+    try{
+      var o=twAudio.createOscillator(),g=twAudio.createGain();
+      o.type="square";o.frequency.value=1400;
+      g.gain.setValueAtTime(0.0001,twAudio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06,twAudio.currentTime+0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001,twAudio.currentTime+0.045);
+      o.connect(g);g.connect(twAudio.destination);
+      o.start();o.stop(twAudio.currentTime+0.05);
+    }catch(_){}
+  }
+  function twSpin(){
+    if(twSpinning)return;
+    var t=Math.floor(Math.random()*7),done=false;
+    twSpinning=true;twSpin.disabled=true;twManualMode();
+    if(twSoundOn){
+      try{
+        if(!twAudio){twAudio=new (window.AudioContext||window.webkitAudioContext)()}
+        if(twAudio.state==="suspended"){twAudio.resume()}
+      }catch(_){}
+    }
+    function finish(){
+      if(done)return;done=true;
+      twSpinning=false;twSpin.disabled=false;
+      if(twRaf){cancelAnimationFrame(twRaf);twRaf=null}
+      twShow(t);
+    }
+    var d=(((-t*TW_STEP)-twRot)%360+360)%360;
+    var fin=twRot+1800+d;
+    if(reduced){
+      twWheel.style.transition="none";
+      twWheel.style.transform="rotate("+fin+"deg)";
+      twRot=fin%360;finish();return;
+    }
+    twWheel.style.transition="transform 4.5s cubic-bezier(.12,.75,.08,1)";
+    twWheel.style.transform="rotate("+fin+"deg)";
+    twRot=fin%360;
+    var lastSeg=-1;
+    var tickLoop=function(){
+      if(!twSpinning){twRaf=null;return}
+      var cs=getComputedStyle(twWheel).transform,ang=0;
+      if(cs&&cs!=="none"){
+        var m=cs.match(/matrix\(([^)]+)\)/);
+        if(m){var v=m[1].split(",").map(Number);ang=Math.atan2(v[1],v[0])*180/Math.PI}
+      }
+      var seg=((Math.round(-ang/TW_STEP)%7)+7)%7;
+      if(seg!==lastSeg){lastSeg=seg;twTick()}
+      twRaf=requestAnimationFrame(tickLoop);
+    };
+    twRaf=requestAnimationFrame(tickLoop);
+    twWheel.addEventListener("transitionend",finish);
+    setTimeout(finish,5200);
+  }
+  twSpin.addEventListener("click",twSpin);
+  twToggle.addEventListener("click",function(){
+    twSoundOn=!twSoundOn;
+    twToggle.textContent=twSoundOn?"音效：開":"音效：關";
+    twToggle.setAttribute("aria-pressed",twSoundOn?"true":"false");
+  });
+  twWheel.addEventListener("click",function(e){
+    if(twSpinning||twJustDragged)return;
+    var r=twWheel.getBoundingClientRect();
+    var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    var ang=Math.atan2(dx,-dy)*180/Math.PI;
+    var seg=Math.floor(((((ang-twRot+TW_STEP/2)%360)+360)%360)/TW_STEP);
+    twManualMode();twRotateTo(seg,true);
+  });
+  twWheel.addEventListener("pointerdown",function(e){
+    if(twSpinning)return;
+    twManualMode();
+    var r=twWheel.getBoundingClientRect();
+    twDrag={cx:r.left+r.width/2,cy:r.top+r.height/2,lastAng:Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI,moved:0,captured:false};
+  });
+  twWheel.addEventListener("pointermove",function(e){
+    if(!twDrag)return;
+    var ang=Math.atan2(e.clientX-twDrag.cx,-(e.clientY-twDrag.cy))*180/Math.PI;
+    var d=ang-twDrag.lastAng;
+    if(d>180)d-=360;if(d<-180)d+=360;
+    twDrag.lastAng=ang;
+    twDrag.moved+=Math.abs(d);
+    if(!twDrag.captured&&twDrag.moved>8){
+      twDrag.captured=true;
+      try{twWheel.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    twRot+=d;
+    twWheel.style.transition="none";
+    twWheel.style.transform="rotate("+twRot+"deg)";
+  });
+  function twEndDrag(){
+    if(!twDrag)return;
+    var dd=twDrag;twDrag=null;
+    if(dd.moved<8)return;
+    twJustDragged=true;setTimeout(function(){twJustDragged=false},60);
+    twRotateTo(Math.round(-twRot/TW_STEP),true);
+  }
+  twWheel.addEventListener("pointerup",twEndDrag);
+  twWheel.addEventListener("pointercancel",twEndDrag);
+  window.addEventListener("pointerup",twEndDrag);
+  twStage.addEventListener("mouseenter",twPause);
+  twStage.addEventListener("mouseleave",twResume);
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){twPause()}else{twResume()}
+  });
+  function toolWheelInit(){
+    if(twInitDone)return;
+    twInitDone=true;
+    toolsSec.classList.add("wheel-on");
+    var grad="conic-gradient(from -25.71deg";
+    TW_COLORS.forEach(function(c,i){grad+=","+c+" "+(i*TW_STEP)+"deg "+((i+1)*TW_STEP)+"deg"});
+    grad+=")";
+    twWheel.style.background=grad;
+    twCards=[].slice.call(toolsGrid.querySelectorAll(".card"));
+    twStash=document.createElement("div");twStash.id="toolStash";twStash.style.display="none";
+    toolsSec.appendChild(twStash);
+    twCards.forEach(function(c,i){
+      c.classList.add("in");
+      var lab=document.createElement("div");
+      lab.className="tw-label"+(TW_COLORS[i]==="#f2a93b"?" dark-t":"");
+      lab.style.transform="translate(-50%,-50%) rotate("+(i*TW_STEP)+"deg) translateY(calc(var(--twr)*-.62))";
+      var ic=document.createElement("div");ic.className="tw-ic";
+      var svg=c.querySelector(".ic svg");
+      if(svg){ic.appendChild(svg.cloneNode(true))}
+      lab.appendChild(ic);
+      var nm=document.createElement("span");nm.textContent=c.querySelector("h3").textContent;
+      lab.appendChild(nm);
+      twWheel.appendChild(lab);
+      twStash.appendChild(c);
+    });
+    twShow(0);
+    if(!reduced){twSchedule(4000)}
+  }
+  function toolsWake(){
+    toolsSec.classList.add("icons-on");
+    toolWheelInit();
+  }
+  var ioTools=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){toolsWake();ioTools.disconnect()}});
+  },{threshold:.15});
+  ioTools.observe(toolsSec);
+  toolsSec.addEventListener("pointerdown",toolsWake);
+  toolsSec.addEventListener("click",toolsWake);
+  /* 段落導覽小圓點（⑲）：程式讀本頁各段標題自己長出來 */
+  var dotNav=document.getElementById("dotNav");
+  var dotSecs=[].slice.call(document.querySelectorAll("section"));
+  dotSecs.forEach(function(sec,i){
+    if(!sec.id){sec.id="sec-"+i}
+    var h=sec.querySelector("h1,h2");
+    var label=h?h.textContent.replace(/\s+/g," ").trim():"第 "+(i+1)+" 段";
+    var b=document.createElement("button");
+    b.type="button";
+    b.setAttribute("aria-label",label);b.title=label;
+    b.addEventListener("click",function(){
+      document.getElementById(sec.id).scrollIntoView({behavior:reduced?"auto":"smooth"});
+    });
+    dotNav.appendChild(b);
+  });
+  var dotBtns=[].slice.call(dotNav.querySelectorAll("button"));
+  var ioDots=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        var idx=dotSecs.indexOf(en.target);
+        dotBtns.forEach(function(b,bi){b.classList.toggle("on",bi===idx)});
+      }
+    });
+  },{rootMargin:"-45% 0px -50% 0px"});
+  dotSecs.forEach(function(s){ioDots.observe(s)});
   /* 滾動進場 */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
