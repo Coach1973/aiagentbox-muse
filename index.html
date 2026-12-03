@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盒裝特助 · 地端人工智慧・私有開源｜一人公司不用請人，也能把事一件一件做好</title>
+<meta name="description" content="盒裝特助是一台放在店裡或家裡的盒子，內建七個工具：知天命、運籌帷幄、記帳、電子名片、一頁門面、互動式廣告、代理式 CRM。資料只在自己手裡，不上別人雲端。免費註冊先試三十天。">
+<style>
+/* 判定：網頁＝B（理由：行銷網頁） */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--navy:#0a1628;--navy2:#0e2238;--teal:#0fb5a6;--teal-d:#0a8a7e;--amber:#f2a93b;--amber-d:#c77f14;--ink:#14202e;--mut:#4a5a6a;--line:#dbe4ec;--bg:#f6f8fa;--card:#fff;--red:#c0392b}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.75;color:var(--ink);background:var(--bg);word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+img,svg{max-width:100%;display:block}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+.nw{white-space:nowrap}
+.small{font-size:20px}
+h1,h2,h3,h4{line-height:1.4;word-break:keep-all;line-break:strict}
+h2{font-size:44px;font-weight:900;letter-spacing:.02em}
+h3{font-size:28px;font-weight:900}
+p{margin:0 0 14px}
+section{padding:96px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:20px;font-weight:900;letter-spacing:.18em;color:var(--teal-d);background:#e2f6f3;border:1px solid #bfe9e4;padding:8px 18px;border-radius:999px;margin-bottom:20px}
+.lead{font-size:24px;color:var(--mut);max-width:860px}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 判定行 */
+.judge{background:#0a1628;color:#9fb4c8;font-size:20px;text-align:center;padding:10px 16px;letter-spacing:.05em}
+/* 導覽 */
+.nav{position:sticky;top:0;z-index:90;background:rgba(10,22,40,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 20px}
+.logo{color:#fff;font-size:26px;font-weight:900;white-space:nowrap}
+.logo b{color:var(--teal)}
+.logo span{display:block;font-size:20px;font-weight:500;color:#9fb4c8;letter-spacing:.12em}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:#d7e2ec;font-size:20px;white-space:nowrap}
+.nav-links a:hover{color:#fff;text-decoration:none}
+.btn{display:inline-block;font-size:22px;font-weight:900;padding:14px 30px;border-radius:999px;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:#241a05;box-shadow:0 8px 24px rgba(242,169,59,.4)}
+.btn-amber:hover{background:#ffc95e}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#12cbb8}
+.btn-ghost{border-color:#fff;color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{border-color:var(--teal);color:var(--teal-d);background:#fff}
+.btn-line:hover{background:#e2f6f3}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.nav-cta .btn{padding:10px 22px;font-size:20px}
+/* 主視覺 */
+.hero{background:radial-gradient(900px 500px at 85% -10%,#14486b 0%,transparent 60%),radial-gradient(700px 420px at 0% 110%,#0a5c54 0%,transparent 55%),var(--navy);color:#fff;padding:110px 20px 90px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;max-width:1280px;margin:0 auto}
+.hero h1{font-size:56px;font-weight:900;line-height:1.35;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.sub{font-size:26px;color:#c8d6e2;max-width:640px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin:32px 0 26px}
+.hero-note{font-size:20px;color:#9fb4c8}
+.hero-note b{color:#fff}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:20px;font-weight:700;color:#d7e2ec;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.06)}
+/* 盒子示意圖（純 CSS，不用他人照片） */
+.box-stage{position:relative;min-height:600px;overflow:hidden}
+.box{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:340px;height:220px;background:linear-gradient(160deg,#1b3a5c,#0e2238);border:1px solid #3a5a7c;border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:floatyBox 5s ease-in-out infinite}
+@keyframes floatyBox{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 12px))}}
+.box .dot{width:16px;height:16px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 18px #2ee6a8;animation:pulse 2s infinite}
+.box .t{font-size:28px;font-weight:900;color:#fff}
+.box .s{font-size:20px;color:#9fb4c8}
+.orbit{position:absolute;left:50%;top:46%;width:min(520px,88vw);height:min(520px,88vw);transform:translate(-50%,-50%);border:1px dashed rgba(255,255,255,.22);border-radius:50%;animation:spin 40s linear infinite}
+.tool-tag{position:absolute;background:#fff;color:var(--ink);font-size:20px;font-weight:900;padding:10px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);white-space:nowrap;animation:floaty 5s ease-in-out infinite}
+.tool-tag i{font-style:normal;color:var(--teal-d);margin-right:6px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* 跑馬燈 */
+.marquee{background:var(--amber);color:#241a05;overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee-in{display:inline-block;animation:marq 26s linear infinite;font-size:22px;font-weight:900}
+.marquee-in span{margin:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* 卡片通用 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:0 6px 24px rgba(16,42,67,.06);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,42,67,.14)}
+.card .ic{font-size:44px;line-height:1;margin-bottom:14px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--mut);font-size:22px}
+.card .go{display:inline-block;margin-top:14px;font-weight:900;font-size:22px}
+.num{font-size:52px;font-weight:900;color:var(--teal);line-height:1}
+.num small{font-size:24px;color:var(--mut);font-weight:700}
+/* 深色區 */
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#fff}
+.dark .lead{color:#c8d6e2}
+.dark .card{background:#12283f;border-color:#27455f;color:#fff}
+.dark .card p{color:#b9c9d8}
+.dark .card h3{color:#fff}
+.dark .eyebrow{background:#123544;color:#7fe0d2;border-color:#1f5a52}
+/* 工具卡 */
+.tools .card{position:relative;padding-top:36px}
+.tools .card::before{content:"";position:absolute;left:28px;top:0;width:64px;height:6px;background:var(--teal);border-radius:0 0 8px 8px}
+.tools .card:nth-child(2)::before{background:var(--amber)}
+.tools .card:nth-child(5)::before{background:var(--amber)}
+.tag-free{display:inline-block;font-size:20px;font-weight:900;color:#0a7a5c;background:#dff5ef;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.tag-pay{display:inline-block;font-size:20px;font-weight:900;color:#8a5a00;background:#fdf0d3;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+/* 頁籤 */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:36px 0 28px}
+.tab{font-size:22px;font-weight:900;padding:14px 26px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-d);cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--teal);color:#fff}
+.tab-panel{display:none}
+.tab-panel.on{display:block;animation:fadeUp .5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative}
+.step b.n{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font-size:24px;margin-bottom:12px}
+.step h4{font-size:24px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:21px;margin:0}
+.step .arr{position:absolute;right:-14px;top:50%;font-size:28px;color:var(--teal);z-index:2}
+@media(max-width:900px){.step .arr{display:none}}
+/* 十種工作 */
+.job-chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:34px 0 26px}
+.job-chip{font-size:21px;font-weight:900;padding:12px 22px;border-radius:999px;border:2px solid #c9d6e0;background:#fff;cursor:pointer;white-space:nowrap}
+.job-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.job-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px 36px;box-shadow:0 10px 34px rgba(16,42,67,.08)}
+.job-box h3{font-size:30px;margin-bottom:6px}
+.job-box .pain{color:#8a3b2e;background:#fdf0ee;border-left:6px solid #d96a57;padding:14px 18px;border-radius:10px;font-size:22px;margin:16px 0 24px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow span{flex:1 1 150px;background:#eef4f7;border:1px solid var(--line);border-radius:14px;padding:16px 14px;font-size:21px;font-weight:700;text-align:center}
+.flow span b{display:block;color:var(--teal-d);font-size:20px;margin-bottom:4px}
+.flow i{flex:0 0 auto;align-self:center;color:var(--teal);font-style:normal;font-size:26px;font-weight:900}
+/* 價格 */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.price{background:#fff;border:2px solid var(--line);border-radius:26px;padding:38px 30px;text-align:center;position:relative}
+.price.hot{border-color:var(--amber);box-shadow:0 20px 50px rgba(242,169,59,.25);transform:scale(1.03)}
+.price .flag{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--amber);color:#241a05;font-size:20px;font-weight:900;padding:8px 20px;border-radius:999px;white-space:nowrap}
+.price .amt{font-size:64px;font-weight:900;line-height:1.1;margin:12px 0 4px}
+.price .amt small{font-size:24px;font-weight:700;color:var(--mut)}
+.price ul{list-style:none;text-align:left;margin:22px 0 28px}
+.price li{font-size:21px;padding:9px 0 9px 34px;position:relative;border-bottom:1px dashed #e6edf2}
+.price li::before{content:"✓";position:absolute;left:4px;color:var(--teal-d);font-weight:900}
+.switch{display:inline-flex;border:2px solid var(--teal);border-radius:999px;overflow:hidden;margin:26px 0 6px}
+.switch button{font-size:21px;font-weight:900;padding:12px 28px;background:#fff;color:var(--teal-d);border:0;cursor:pointer;white-space:nowrap}
+.switch button.on{background:var(--teal);color:#fff}
+/* 示範 */
+.demo-tag{display:inline-block;background:#c0392b;color:#fff;font-size:20px;font-weight:900;border-radius:8px;padding:6px 14px;margin-bottom:12px}
+.demo-note{background:#fdf0ee;border:1px solid #f0c4bc;border-radius:16px;padding:20px 24px;font-size:22px;margin:0 auto 36px;max-width:900px;text-align:center}
+/* 比較表 */
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:22px}
+.compare th,.compare td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare th{background:var(--navy);color:#fff;font-size:22px}
+.compare tr:last-child td{border-bottom:0}
+.compare td:first-child{font-weight:900;white-space:nowrap}
+/* FAQ */
+.faq{max-width:880px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font-size:24px;font-weight:900;padding:24px 28px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--ink)}
+.faq-q::after{content:"+";font-size:34px;color:var(--teal-d);flex:0 0 auto}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{display:none;padding:0 28px 26px;color:var(--mut);font-size:22px}
+.faq-item.open .faq-a{display:block;animation:fadeUp .4s ease}
+/* 進度條 / 回頂 */
+.progress{position:fixed;top:0;left:0;height:6px;background:var(--amber);z-index:120;width:0}
+.top-btn{position:fixed;right:22px;bottom:22px;z-index:110;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-size:30px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);display:none}
+.top-btn.show{display:block}
+/* 動畫進場 */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* 頁尾 */
+footer{background:#060d18;color:#c8d6e2;padding:64px 20px 40px;font-size:22px}
+.foot-in{max-width:1180px;margin:0 auto}
+.foot-in .f1{color:#fff;font-weight:900;font-size:24px;margin-bottom:10px}
+.foot-in p{margin-bottom:10px}
+.foot-in a{color:#7fe0d2}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:34px 0;border-top:1px solid rgba(255,255,255,.14);padding-top:30px}
+.foot-grid h4{color:#fff;font-size:22px;margin-bottom:12px}
+.foot-grid a{display:block;padding:6px 0;font-size:21px}
+/* RWD */
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .box-stage{min-height:480px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3,.steps,.price-grid{grid-template-columns:1fr 1fr}
+  .price.hot{transform:none}
+  h2{font-size:36px}
+  .hero h1{font-size:44px}
+}
+@media(max-width:640px){
+  body{font-size:21px}
+  section{padding:64px 16px}
+  .nav-links{display:none}
+  .logo span{display:none}
+  .nav-in{gap:12px;padding:12px 14px}
+  .nav-cta .btn{padding:9px 16px;font-size:20px;white-space:nowrap}
+  .grid4,.grid3,.grid2,.steps,.price-grid,.foot-grid{grid-template-columns:1fr}
+  .btn{white-space:normal;text-align:center;line-height:1.5}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .compare th,.compare td{padding:14px 12px}
+  .hero{padding:64px 16px 56px}
+  .hero h1{font-size:38px}
+  .hero p.sub{font-size:23px}
+  h2{font-size:32px}
+  .box{width:280px;height:190px}
+  .box-stage{min-height:460px}
+  .orbit{top:50%}
+  .box{top:50%}
+  .job-box{padding:28px 20px}
+  .faq-q{font-size:22px;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-in{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="judge">判定：網頁＝B（理由：行銷網頁）</div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="https://aiagentbox.top/" style="text-decoration:none">盒裝<b>特助</b><span>地端人工智慧・私有開源</span></a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#tools">七個工具</a>
+      <a href="#uses">四種用法</a>
+      <a href="#jobs">十種工作</a>
+      <a href="#price">價格</a>
+      <a href="#demo">示範</a>
+      <a href="#why">為什麼是盒子</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://aiagentbox.top/member/login/">登入</a>
+      <a class="btn btn-amber" href="https://aiagentbox.top/member/register/">免費註冊</a>
+    </div>
+  </div>
+</header>
+<!-- 主視覺 -->
+<section class="hero" style="padding-top:90px">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow" style="background:rgba(15,181,166,.16);color:#7fe0d2;border-color:rgba(127,224,210,.4)">一台放在店裡或家裡的盒子</span>
+      <h1>你用習慣的 <em>LINE</em> 講話，<br>它幫你打字、跑流程、留證據</h1>
+      <p class="sub">一人公司不用請人，也能把接單、記帳、找客人、顧老客人的事一件一件做好。</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="https://aiagentbox.top/member/register/">免費註冊先試 30 天 →</a>
+        <a class="btn btn-ghost" href="#tools">先看七個工具 ↓</a>
+      </div>
+      <p class="hero-note">註冊只要一個<strong>電子郵件信箱</strong>，<strong>不用設密碼</strong>。免費試三十天，不需信用卡、不需付款。</p>
+      <div class="chips">
+        <span class="chip">資料在盒子裡，不在平台上</span>
+        <span class="chip">離線斷網仍可用</span>
+        <span class="chip">用 LINE 就能工作，不用學新的</span>
+      </div>
+    </div>
+    <div class="box-stage" aria-label="盒裝特助示意圖">
+      <div class="orbit"></div>
+      <div class="box"><span class="dot"></span><span class="t">盒裝特助</span><span class="s">AI Agent Box · 地端運算中</span></div>
+      <span class="tool-tag" style="left:0;top:0"><i>◆</i>知天命</span>
+      <span class="tool-tag" style="right:0;top:6%;animation-delay:.6s"><i>◆</i>運籌帷幄</span>
+      <span class="tool-tag" style="left:0;bottom:6%;animation-delay:1.1s"><i>◆</i>記帳</span>
+      <span class="tool-tag" style="right:0;bottom:0;animation-delay:1.6s"><i>◆</i>一頁門面</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-in"><span>資料只在你家，盒子也只在你家</span>·<span>盒子是你的一個人力銀行，開了就是員工</span>·<span>用 LINE 就能工作，不用學新的</span>·<span>只做訂閱：不賣終身、不綁約、不漲價</span>·<span>資料只在你家，盒子也只在你家</span>·<span>盒子是你的一個人力銀行，開了就是員工</span>·<span>用 LINE 就能工作，不用學新的</span>·<span>只做訂閱：不賣終身、不綁約、不漲價</span>·</div></div>
+
+<!-- 四大核心主張 -->
+<section>
+  <div class="wrap center reveal">
+    <span class="eyebrow">為什麼是盒子</span>
+    <h2>客戶的資料、客人的名單、問事的內容，<br>盒子幫你收好</h2>
+    <p class="lead">你不用換軟體、不用學新東西，用 LINE 傳一句話就能開始。社群是租的攤位，網站才是自己的地。</p>
+  </div>
+  <div class="wrap grid4" style="margin-top:48px">
+    <div class="card reveal"><div class="ic">🔒</div><h3>資料只在自己手裡</h3><p>資料保存在自己手上，不上傳別人雲端；對外的網頁也由自己的盒子提供。</p></div>
+    <div class="card reveal"><div class="ic">✉️</div><h3>免密碼</h3><p>只輸入電子郵件信箱就可以直接登入，不用設密碼，也不會有忘記密碼的問題。</p></div>
+    <div class="card reveal"><div class="ic">📦</div><h3>驗證過的升級包</h3><p>智能體的調整由團隊驗證完成才推送，你不用學任何設定，也不用自己調。</p></div>
+    <div class="card reveal"><div class="ic">📶</div><h3>離線斷網仍可用</h3><p>需要上網的功能才走網路，斷網仍可用。盒子壞了怎麼辦、資料還在嗎，完整說明在原頁第二頁。</p></div>
+  </div>
+  <div class="wrap center" style="margin-top:40px">
+    <a class="btn btn-line" href="https://aiagentbox.top/why.html">看第二頁：盒子與雲端 AI 的 20 個不同 →</a>
+  </div>
+</section>
+
+<!-- 七個工具 -->
+<section id="tools" class="tools" style="background:#fff">
+  <div class="wrap center reveal">
+    <span class="eyebrow">七個工具 · 一鍵直達</span>
+    <h2>下面七個按鈕就是七件事<br>點哪個，就直接進哪個功能</h2>
+    <p class="lead">不用再從選單裡找。買回家就能用，不用自己架站。</p>
+  </div>
+  <div class="wrap grid3" style="margin-top:48px">
+    <div class="card reveal"><span class="tag-pay">知天命訂閱制</span><div class="ic">🔮</div><h3>知天命</h3><p>答案是用算的，不是用猜的。八字、紫微、流年、合盤、命名、測字、塔羅、擇日，點開先算再講。</p><a class="go" href="https://aiagentbox.top/ztm">知天命 · 點開，答案先用算的 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🧭</div><h3>運籌帷幄</h3><p>接不接這個案子？該不該漲價？把問題丟進去，幾位主管幕僚各自報告，收成一張你看得懂、能照著做的執行表。</p><a class="go" href="https://aiagentbox.top/router/weiwo/">運籌帷幄 · 看懂局，再動手 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🧾</div><h3>記帳</h3><p>拍照就入帳、發票自動對獎。內建生意科目，月底不用翻抽屜找收據，生意帳與家用帳分開。</p><a class="go" href="https://aiagentbox.top/book/">記帳 · 賺多少、花多少，一眼看懂 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">💳</div><h3>電子名片</h3><p>一句話講清楚你是誰。一按就存進客人手機，名單留在自己手裡，邀請碼看得出誰幫你帶客。</p><a class="go" href="https://aiagentbox.top/router/elect/">電子名片 · 一按就存進手機 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🏠</div><h3>一頁門面</h3><p>一頁就夠：服務項目、價位、案例、預約鍵、營業資訊，手機上看剛剛好。客人搜你時，有門面頁的你直接贏。</p><a class="go" href="https://aiagentbox.top/shop/">一頁門面 · 一頁講清楚、讓人買得到 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">📣</div><h3>互動式廣告</h3><p>點得到、問得到、留得下。客人點進來自己問、自己留聯絡，廣告不再是看完就走。</p><a class="go" href="https://aiagentbox.top/ad/">互動式廣告 · 點進來就留得下 →</a></div>
+    <div class="card reveal"><span class="tag-free">免費使用</span><div class="ic">🤝</div><h3>代理式 CRM</h3><p>客人的事，盒子幫你記。誰來過、要什麼、該提醒什麼，盒子記得比你久。</p><a class="go" href="https://aiagentbox.top/manage/agentic/">代理式 CRM · 老客人盒子幫你顧 →</a></div>
+  </div>
+  <div class="wrap center reveal" style="margin-top:36px">
+    <p style="font-size:22px;color:var(--mut)">七個工具裡，只有知天命是訂閱制；其他六項工具免費使用。</p>
+    <a class="btn btn-teal" href="https://aiagentbox.top/member/register/">免費註冊，七件事直接用 →</a>
+  </div>
+</section>
+<!-- 四種用法 -->
+<section id="uses" class="dark">
+  <div class="wrap center reveal">
+    <span class="eyebrow">誰在用 · 四種人，四種用法</span>
+    <h2>這頁只講一件事：<br>你拿去能做什麼</h2>
+    <p class="lead">每一種用法都是一套六步腳本，照著跑就好。想先了解為什麼是盒子而不是租雲端主機，請看第二頁。</p>
+  </div>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="四種用法">
+      <button class="tab on" data-use="u1">① 問事 · 知天命</button>
+      <button class="tab" data-use="u2">② 開店 · 一頁門面</button>
+      <button class="tab" data-use="u3">③ 接單 · 互動式廣告</button>
+      <button class="tab" data-use="u4">④ 經營老客人 · 代理式 CRM</button>
+    </div>
+    <div class="tab-panel on" id="u1">
+      <div class="steps">
+        <div class="step"><b class="n">1</b><h4>對方在 LINE 上問一句話</h4><p>客人用最習慣的方式開口，不用下載、不用註冊。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">2</b><h4>你回一個字：「好，算」</h4><p>不用多說，盒子就知道該上場了。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">3</b><h4>知天命直接算出結果</h4><p>生辰、格局、流年先算出來，答案有依據。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">4</b><h4>你把算好的結果唸給對方聽</h4><p>你講人話，盒子負責算。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">5</b><h4>對方要更詳細，就付費看完整版</h4><p>完整版是知天命訂閱的內容。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">6</b><h4>對方要再問，就再算一次</h4><p>每一次問，盒子都記得上一次談過什麼。</p></div>
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-teal" href="https://aiagentbox.top/ztm">開知天命 →</a></div>
+    </div>
+    <div class="tab-panel" id="u2">
+      <div class="steps">
+        <div class="step"><b class="n">1</b><h4>開一頁門面</h4><p>服務項目、價位、案例、預約鍵，一頁就夠。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">2</b><h4>把店名、價錢、時段寫上去</h4><p>客人點連結就看得到今天賣什麼、多少錢。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">3</b><h4>客人點進來，選品項、填資料</h4><p>免註冊、免下載，選好數量送出。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">4</b><h4>盒子把訂單記好</h4><p>你接到單再做，錢在店裡收，沒有平台抽成。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">5</b><h4>客人要改單，就在 LINE 上改</h4><p>不用重下單、不用打電話確認。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">6</b><h4>客人再來，就直接下單</h4><p>門面在客人手機裡，回頭路最短。</p></div>
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-teal" href="https://aiagentbox.top/shop/">開一頁門面 →</a></div>
+    </div>
+    <div class="tab-panel" id="u3">
+      <div class="steps">
+        <div class="step"><b class="n">1</b><h4>發一則互動式廣告</h4><p>把優惠、活動、新品做成一頁，投到客人會看的地方。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">2</b><h4>客人點進來，問問題</h4><p>廣告不是看完就走，客人可以真的問。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">3</b><h4>盒子把問題記好</h4><p>誰問了什麼，名單留在自己手裡。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">4</b><h4>你回一句話，客人就下單</h4><p>對話在 LINE 上，回覆就是成交。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">5</b><h4>客人要改單，就在 LINE 上改</h4><p>改單不用重跑流程。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">6</b><h4>客人再來，就直接下單</h4><p>問過一次的客人，下次不用再問一次。</p></div>
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-teal" href="https://aiagentbox.top/ad/">發一則互動式廣告 →</a></div>
+    </div>
+    <div class="tab-panel" id="u4">
+      <div class="steps">
+        <div class="step"><b class="n">1</b><h4>客人第一次來，就把資料留好</h4><p>名單進自己的盒子，不上別人雲端。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">2</b><h4>客人要什麼，盒子就記什麼</h4><p>喜好、忌口、尺寸、預算，一筆一筆記。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">3</b><h4>客人要再來，盒子就提醒你</h4><p>該聯絡的時候，盒子先提醒你。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">4</b><h4>客人要改單，就在 LINE 上改</h4><p>老客人不用重講一次自己的需求。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">5</b><h4>客人要介紹朋友，盒子就幫你記</h4><p>誰介紹的，邀請碼看得見。</p><span class="arr">→</span></div>
+        <div class="step"><b class="n">6</b><h4>客人再來，就直接下單</h4><p>老客人回得來，生意才穩。</p></div>
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-teal" href="https://aiagentbox.top/manage/agentic/">開代理式 CRM →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 十種個人工作 -->
+<section id="jobs" style="background:#fff">
+  <div class="wrap center reveal">
+    <span class="eyebrow">十種個人工作，各自怎麼跑</span>
+    <h2>十段可照著跑的腳本</h2>
+    <p class="lead">每一段六項功能都用上，順序也一樣：互動式廣告引流 → 一頁門面自己看 → 電子名片留下聯絡 → 運籌帷幄上場前演練 → 知天命挑時機 → 記帳收帳。點一個職業，看它的六步。</p>
+  </div>
+  <div class="wrap">
+    <div class="job-chips" id="jobChips" role="tablist" aria-label="十種個人工作"></div>
+    <div class="job-box" id="jobBox">
+      <h3 id="jobTitle">保險業務</h3>
+      <p class="pain" id="jobPain">痛點：名片遞出去就斷線、保戶資料散在通訊軟體裡。</p>
+      <div class="flow" id="jobFlow"></div>
+      <div style="margin-top:28px"><a class="btn btn-line" id="jobCta" href="https://aiagentbox.top/ad/">從第一步「互動式廣告」開始 →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 專業領域 -->
+<section style="padding-top:20px">
+  <div class="wrap center reveal">
+    <span class="eyebrow">也很合的還有</span>
+    <h2>同一套六步，專業領域也合用</h2>
+  </div>
+  <div class="wrap grid3" style="margin-top:40px">
+    <div class="card reveal"><div class="ic">⚖️</div><h3>專業事務所</h3><p>律師、會計、記帳、代書。諮詢先演練、名單自己留、收費一案一筆記。</p><a class="go" href="https://aiagentbox.top/manage/agentic/">用代理式 CRM 經營客戶 →</a></div>
+    <div class="card reveal"><div class="ic">🩺</div><h3>自費醫療</h3><p>牙醫、醫美、健檢、物理治療。方案一頁講完、預約自己填、回診盒子提醒。</p><a class="go" href="https://aiagentbox.top/s/demo-consult/">看示範：顧問服務一頁 →</a></div>
+    <div class="card reveal"><div class="ic">📷</div><h3>攝影婚顧與活動企劃</h3><p>攝影、婚禮、活動。作品放門面、檔期自己看、客人留名片自己回來。</p><a class="go" href="https://aiagentbox.top/ad/">用互動式廣告引流 →</a></div>
+  </div>
+  <div class="wrap center reveal" style="margin-top:36px">
+    <p style="font-size:22px;color:var(--mut)">如果你是其他行業，歡迎到原頁的許願池許願，寫下來，每天彙整給團隊。</p>
+    <a class="btn btn-line" href="https://aiagentbox.top/">回原頁許願 →</a>
+  </div>
+</section>
+<!-- 價格 -->
+<section id="price" class="dark">
+  <div class="wrap center reveal">
+    <span class="eyebrow">價格 · 只做訂閱</span>
+    <h2>不賣終身、不綁約、不漲價</h2>
+    <p class="lead">加值服務用多少算多少，沒有月費綁約。免費註冊先試三十天，不需信用卡、不需付款。</p>
+    <div class="switch" role="group" aria-label="繳費方式">
+      <button id="swM" class="on" type="button">每月繳</button>
+      <button id="swY" type="button">每年繳 · 省兩個月</button>
+    </div>
+  </div>
+  <div class="wrap price-grid" style="margin-top:36px">
+    <div class="price reveal" style="color:var(--ink)">
+      <h3>免費試用</h3>
+      <div class="amt">0<small> 元 / 30 天</small></div>
+      <p style="color:var(--mut)">先試用，再決定要不要訂閱</p>
+      <ul>
+        <li>免費註冊先試三十天</li>
+        <li>不用設密碼，只用電子郵件信箱</li>
+        <li>七件事註冊後就能直接用</li>
+        <li>電子名片可以自己做</li>
+        <li>不需信用卡、不需付款</li>
+      </ul>
+      <a class="btn btn-teal" href="https://aiagentbox.top/member/register/">免費註冊先試 30 天 →</a>
+    </div>
+    <div class="price hot reveal" style="color:var(--ink)">
+      <span class="flag">最多人選</span>
+      <h3>知天命訂閱</h3>
+      <div class="amt"><span id="ztmAmt">99</span><small> 元 / <span id="ztmPer">月</span></small></div>
+      <p style="color:var(--mut)" id="ztmNote">信用卡或 LINE Pay 扣款，每月 99 元</p>
+      <ul>
+        <li>八字、紫微、流年、合盤、命名、測字、塔羅、擇日</li>
+        <li>每年繳 990 元，省兩個月（約 82 元／月）</li>
+        <li>付款後，訂閱剩餘的錢會變成點數</li>
+        <li>其他六項工具免費使用</li>
+        <li>訂閱到期前，每月初寄信提醒剩幾天</li>
+      </ul>
+      <a class="btn btn-amber" href="https://aiagentbox.top/purchase.html">看第五頁：價格與購買 →</a>
+    </div>
+    <div class="price reveal" style="color:var(--ink)">
+      <h3>付現方案</h3>
+      <div class="amt"><span id="cashAmt">120</span><small> 元 / <span id="cashPer">月</span></small></div>
+      <p style="color:var(--mut)" id="cashNote">付現每月 120 元，每年 1200 元</p>
+      <ul>
+        <li>不想用卡，就用付現</li>
+        <li>收款確認後，人工開通（當天晚上 9 點前）</li>
+        <li>之後的日期依付款日起算</li>
+        <li>付現後可退未到期天數的費用</li>
+        <li>其他六項工具一樣免費使用</li>
+      </ul>
+      <a class="btn btn-line" href="https://aiagentbox.top/purchase.html">去第五頁看付款步驟 →</a>
+    </div>
+  </div>
+  <div class="wrap center reveal" style="margin-top:44px">
+    <p style="color:#c8d6e2;font-size:22px">購買流程分六步：加入購物車 → 選擇付款方式（信用卡／LINE Pay／付現）→ 完成付款 → 開始使用 → 到期前提醒 → 到期後續訂。三十天內付款即為正式訂閱。</p>
+    <a class="btn btn-ghost" href="https://aiagentbox.top/purchase.html">第五頁：購買 →</a>
+    <a class="btn btn-ghost" href="https://lin.ee/tzZ6p3o" target="_blank" rel="noopener">官方 LINE 問客服 →</a>
+  </div>
+</section>
+
+<!-- 加購 -->
+<section style="background:#fff">
+  <div class="wrap center reveal">
+    <span class="eyebrow">加購付費服務</span>
+    <h2>盒子買了之後，這幾樣再多用得到</h2>
+    <p class="lead">加值服務用多少算多少，沒有月費綁約。</p>
+  </div>
+  <div class="wrap grid3" style="margin-top:40px">
+    <div class="card reveal"><div class="ic">🎬</div><h3>影音工坊</h3><p>影片與聲音的加購服務，讓門面與廣告不只有文字與圖片。</p><a class="go" href="https://aiagentbox.top/router/studio/">進影音工坊 →</a></div>
+    <div class="card reveal"><div class="ic">⛽</div><h3>模型加油站</h3><p>需要更多算力時再加，用多少算多少，不用先包月。</p><a class="go" href="https://aiagentbox.top/router/gas/">進模型加油站 →</a></div>
+    <div class="card reveal"><div class="ic">🛠️</div><h3>管理台</h3><p>七個工具的總開關都在這裡，名單、訂單、設定一次看完。</p><a class="go" href="https://aiagentbox.top/manage/agentic/">進管理台 →</a></div>
+  </div>
+  <div class="wrap center reveal" style="margin-top:36px">
+    <a class="btn btn-line" href="https://aiagentbox.top/check.html">八維評測 →</a>
+    <a class="btn btn-line" href="https://aiagentbox.top/spec.html">AI 會讀會寫，但不能背書 →</a>
+  </div>
+</section>
+
+<!-- 示範 -->
+<section id="demo">
+  <div class="wrap center reveal">
+    <span class="eyebrow">看得到，才算數</span>
+    <h2>示範頁：可以真的點、真的下單</h2>
+    <p class="lead">下面都是示範，不是真實客戶。你自己的店裝好之後，內容全部換成你的。</p>
+  </div>
+  <p class="demo-note">提醒：示範頁的店名、品項、價錢都是示意資料，<strong>不是真實客戶</strong>。請勿當成真實店家查詢或前往。</p>
+  <div class="wrap grid3">
+    <div class="card reveal"><span class="demo-tag">示範 · 一頁門面</span><h3>堂口麵館（示範）</h3><p>一頁門面的示範：客人點連結就看得到今天賣什麼、多少錢，選好數量送出，店家接到單再做。</p><a class="go" href="https://aiagentbox.top/s/tangkou-noodle/">看麵館示範 →</a></div>
+    <div class="card reveal"><span class="demo-tag">示範 · 顧問服務</span><h3>品牌顧問工作室（示範）</h3><p>顧問服務的示範：服務項目、價目、預約鍵一頁講完，客人自己選、自己送出。</p><a class="go" href="https://aiagentbox.top/s/demo-consult/">看顧問示範 →</a></div>
+    <div class="card reveal"><span class="demo-tag">示範 · 互動式廣告</span><h3>互動式競選廣告（示範）</h3><p>兩則競選廣告示範。這是示範頁，不是任何候選人的官方廣告；沒寫的政見不代寫、沒有民調數字、不做人數宣稱。</p><a class="go" href="https://aiagentbox.top/ad/election-demo/">看競選廣告示範 →</a></div>
+  </div>
+</section>
+
+<!-- 為什麼是盒子 -->
+<section id="why" class="dark">
+  <div class="wrap center reveal">
+    <span class="eyebrow">第二頁 · 為什麼是盒子？</span>
+    <h2>一張表，看出盒子與雲端 AI 的 20 個不同</h2>
+    <p class="lead">下面是盒子這邊的做法，完整 20 項對照表請看原頁第二頁。</p>
+  </div>
+  <div class="wrap" style="margin-top:44px;overflow-x:auto">
+    <table class="compare reveal">
+      <tr><th>這件事</th><th>盒子的做法</th></tr>
+      <tr><td>資料在誰手裡</td><td>資料在自己手裡，不上別人雲端；對外的網頁也由自己的盒子提供。</td></tr>
+      <tr><td>中央伺服器</td><td>沒有中央伺服器，一台裝置算出一個答案，對話紀錄不是產品。</td></tr>
+      <tr><td>綁約與漲價</td><td>沒有綁約、沒有漲價；只做訂閱，不賣終身。</td></tr>
+      <tr><td>帳號風險</td><td>沒有帳號被封的風險，也沒有演算法推播。</td></tr>
+      <tr><td>資料傳輸</td><td>沒有跨國傳輸，資料留在自己家裡。</td></tr>
+      <tr><td>離線使用</td><td>可以離線使用，斷網仍可用。</td></tr>
+      <tr><td>帶著走</td><td>可以帶著走，放在店裡或家裡都能用。</td></tr>
+      <tr><td>自己作主</td><td>可以自己備份、自己刪除、自己決定要不要用 AI、要不要用雲端。</td></tr>
+    </table>
+  </div>
+  <div class="wrap center" style="margin-top:36px">
+    <a class="btn btn-amber" href="https://aiagentbox.top/why.html">看完整 20 項對照表 →</a>
+  </div>
+</section>
+
+<!-- 常見問題 -->
+<section id="faq" style="background:#fff">
+  <div class="wrap center reveal">
+    <span class="eyebrow">常見問題</span>
+    <h2>先問，先答</h2>
+  </div>
+  <div class="faq" style="margin-top:40px">
+    <div class="faq-item"><button class="faq-q" type="button">盒裝特助是什麼？</button><div class="faq-a">一台放在店裡或家裡的盒子，內建七個工具：知天命、運籌帷幄、記帳、電子名片、一頁門面、互動式廣告、代理式 CRM。買回家就能用，不用自己架站。</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">需要一直連網嗎？</button><div class="faq-a">斷網仍可用。需要上網的功能（例如查資料、收通知）才走網路。</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">我的資料會傳出去嗎？</button><div class="faq-a">資料保存在自己手上，不上傳別人雲端；對外的網頁也由自己的盒子提供。</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">要怎麼開始？</button><div class="faq-a">用電子郵件免費註冊（不用設密碼），註冊後七件事就能直接用；電子名片可以自己做，免費三十天。第一次登入會給你兩組數字，請妥善複製保存；要更換手機、換電子郵件信箱、或重灌瀏覽器，就靠這兩組數字了。</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">知天命訂閱怎麼算？</button><div class="faq-a">每月 99 元、每年 990 元（省兩個月，約 82 元／月）；付現每月 120 元、每年 1200 元。付款後，訂閱剩餘的錢會變成點數。其他六項工具免費使用；只做訂閱，不賣終身、不綁約、不漲價。</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">可以退款嗎？</button><div class="faq-a">付現後可退未到期天數的費用。詳細退費與退貨規則，請看原頁第五頁（購買）與使用條款。</div></div>
+  </div>
+  <div class="wrap center" style="margin-top:36px">
+    <p style="font-size:22px;color:var(--mut)">還有問題？官方 LINE 與客服信箱都在頁尾。</p>
+  </div>
+</section>
+
+<!-- 結尾 CTA -->
+<section class="dark" style="padding:80px 20px">
+  <div class="wrap center reveal">
+    <h2>一人公司，就是這三件事：<br>讓人找得到、讓人買得到、讓人回得來</h2>
+    <p class="lead" style="margin-top:16px">不用先懂機器，直接開用。免費註冊先試三十天。</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-amber" href="https://aiagentbox.top/member/register/">免費註冊先試 30 天 →</a>
+      <a class="btn btn-ghost" href="https://aiagentbox.top/member/login/">我已經有帳號，登入 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <p class="f1">本網頁由 Muse AI 製作</p>
+    <p>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></p>
+    <p>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></p>
+    <p><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></p>
+    <div class="foot-grid">
+      <div>
+        <h4>七個工具</h4>
+        <a href="https://aiagentbox.top/ztm">知天命</a>
+        <a href="https://aiagentbox.top/router/weiwo/">運籌帷幄</a>
+        <a href="https://aiagentbox.top/book/">記帳</a>
+        <a href="https://aiagentbox.top/router/elect/">電子名片</a>
+        <a href="https://aiagentbox.top/shop/">一頁門面</a>
+        <a href="https://aiagentbox.top/ad/">互動式廣告</a>
+        <a href="https://aiagentbox.top/manage/agentic/">代理式 CRM</a>
+      </div>
+      <div>
+        <h4>認識盒裝特助</h4>
+        <a href="https://aiagentbox.top/why.html">第二頁：為什麼是盒子</a>
+        <a href="https://aiagentbox.top/purchase.html">第五頁：價格與購買</a>
+        <a href="https://aiagentbox.top/check.html">八維評測</a>
+        <a href="https://aiagentbox.top/spec.html">AI 會讀會寫，但不能背書</a>
+        <a href="https://aiagentbox.top/legal/terms/">使用條款</a>
+        <a href="https://aiagentbox.top/legal/privacy/">隱私權政策</a>
+      </div>
+      <div>
+        <h4>開始使用</h4>
+        <a href="https://aiagentbox.top/member/register/">免費註冊</a>
+        <a href="https://aiagentbox.top/member/login/">登入</a>
+        <a href="https://lin.ee/tzZ6p3o" target="_blank" rel="noopener">官方 LINE</a>
+        <a href="mailto:service@aiagentbox.top">客服信箱：service@aiagentbox.top</a>
+        <a href="https://aiagentbox.top/">原站首頁 aiagentbox.top</a>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:#8fa5b8">© 2025 盒裝特助（AI Agent Box）· 地端人工智慧・私有開源 · 讓人找得到、讓人買得到、讓人回得來。</p>
+    <p style="color:#8fa5b8">本頁為原站的設計美化版，所有功能皆連結回原站路徑；示範內容皆標示為示範，店名、品項、價錢都是示意資料，不是真實客戶。</p>
+  </div>
+</footer>
+<button class="top-btn" id="topBtn" type="button" aria-label="回到頂端">↑</button>
+<script>
+(function(){
+  "use strict";
+  /* 四種用法頁籤 */
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(x){x.classList.remove("on")});t.classList.add("on");
+    document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.remove("on")});
+    var el=document.getElementById(t.getAttribute("data-use"));if(el){el.classList.add("on")}
+  })});
+  /* 十種工作 */
+  var JOBS=[
+    {t:"保險業務",pain:"痛點：名片遞出去就斷線、保戶資料散在通訊軟體裡。",s:[["互動式廣告","貼「免費保單健檢」頁，客人點進來自己留手機"],["一頁門面","用自己的網址放服務項目、理賠案例、預約鍵"],["電子名片","見面一按存進手機，邀請碼記住是誰介紹的"],["運籌帷幄","上場前讓主管幕僚扮客戶問「太貴、再想想」"],["知天命","客戶生日與流年先看一眼，挑對時間談續約"],["記帳","佣金、車馬費、交際費分開記，發票登錄自動對獎"]]},
+    {t:"傳直銷／組織行銷",pain:"痛點：新人教不完，名單被平台吃掉。",s:[["互動式廣告","本月制度頁＋優惠券，夥伴一鍵轉傳"],["一頁門面","產品與制度一頁講完，新人自己看不用你陪"],["電子名片","邀請碼＝上下線自動記名，不用手抄名單"],["運籌帷幄","新人怕被拒絕，先用主管幕僚演練三種拒絕"],["知天命","看夥伴特質排經營方式，不硬套同一套"],["記帳","獎金、進貨、自用分開，月底不用重算"]]},
+    {t:"房產仲介",pain:"痛點：物件多、帶看排不完，客戶記不住。",s:[["互動式廣告","一間房一支廣告頁，投在地社團與群組"],["一頁門面","主打物件放門面，傳一個連結不傳二十張圖"],["電子名片","帶看名單與來源記下來，誰介紹的一清二楚"],["運籌帷幄","開價、讓價、屋主議價先推演再開口"],["知天命","買方流年與交屋擇日，時間點有依據"],["記帳","服務費、廣告費、帶看油錢一案一筆"]]},
+    {t:"汽車／機車業務",pain:"痛點：試駕邀約與貸款方案講不清。",s:[["互動式廣告","本月優惠與試駕禮一頁放完"],["一頁門面","車款與配備頁，客人自己比不用你陪看"],["電子名片","客戶存手機，三年後換車自己找回來"],["運籌帷幄","貸款方案與「再便宜一點」先演練"],["知天命","交車擇日，客人問起你答得出來"],["記帳","獎金、油錢、保養分開算"]]},
+    {t:"里長／候選人",pain:"痛點：選民問事接不完，政見散在各處。",s:[["互動式廣告","政見一頁，投里民群組，點擊次數看得到"],["一頁門面","服務項目＋問事表單，里民直接留言"],["電子名片","里民存手機，要找人不用先問你是誰"],["運籌帷幄","爭議議題先推演說法，避免脫口而出"],["知天命","競選總部開幕、活動擇日"],["記帳","活動支出與小額捐款分開記，申報不用翻箱倒櫃"]]},
+    {t:"命理師／身心靈老師",pain:"痛點：預約排隊、同一題重複回答。",s:[["互動式廣告","本月方案頁，附預約鍵"],["一頁門面","服務與價目（排盤、命書、擇日）一頁"],["電子名片","學生存手機，回訪找得到你"],["運籌帷幄","難開口的個案，先跟主管幕僚對過說法"],["知天命","排盤、命書、流年、擇日——你的本業"],["記帳","學費、講義、場地費分開"]]},
+    {t:"補習班老師・家教",pain:"痛點：招生、收費、家長問題三頭燒。",s:[["互動式廣告","招生頁＋體驗課報名表，家長自己填"],["一頁門面","課表、收費、上課地點一頁講完"],["電子名片","家長存手機，有事直接找到你"],["運籌帷幄","家長質疑成績，先演練怎麼回再回"],["知天命","開課擇日，避開考試週"],["記帳","學費收入與教材支出分開，年底不用重算"]]},
+    {t:"美髮／美甲／造型師",pain:"痛點：預約漏單、回頭客記不住。",s:[["互動式廣告","本月染燙方案頁，客人自己點進來"],["一頁門面","價目與空檔放上去，客人自己填單"],["電子名片","客人存手機，下次自己回來"],["運籌帷幄","客訴與加購，先演練再開口"],["知天命","客人要的日子（剪髮、開幕）先查一下"],["記帳","現金、刷卡、儲值分開，發票自動對獎"]]},
+    {t:"水電／裝修／工程行",pain:"痛點：報價靠記憶，請款一拖再拖。",s:[["互動式廣告","完工案例頁，投在地社團，有人問就留名單"],["一頁門面","服務範圍、價目、報價單一頁"],["電子名片","客戶一按就打，不用再翻對話紀錄"],["運籌帷幄","報價與追加預算先推演，講得清楚不吵架"],["知天命","動土、入宅擇日，業主問就有答案"],["記帳","材料、工資、代墊一案一筆，請款有依據"]]},
+    {t:"團購主／代購",pain:"痛點：開團訊息洗版，對帳對到半夜。",s:[["互動式廣告","本團商品頁＋優惠券，一頁講完"],["一頁門面","開團商品一頁，客人自己點、自己填單"],["電子名片","客人存名片，下一團自己回來"],["運籌帷幄","爆單、缺貨、退款先排好順序再處理"],["知天命","開團擇日，避開大節日撞單"],["記帳","代收代付與自己的錢分開，不會混"]]}
+  ];
+  var chips=document.getElementById("jobChips"),flow=document.getElementById("jobFlow"),
+      jt=document.getElementById("jobTitle"),jp=document.getElementById("jobPain");
+  function renderJob(i){
+    var j=JOBS[i];jt.textContent=j.t;jp.textContent=j.pain;
+    flow.innerHTML="";
+    j.s.forEach(function(st,idx){
+      var sp=document.createElement("span");sp.innerHTML="<b>第 "+(idx+1)+" 步 · "+st[0]+"</b>"+st[1];flow.appendChild(sp);
+      if(idx<5){var ar=document.createElement("i");ar.textContent="→";flow.appendChild(ar)}
+    });
+    chips.querySelectorAll(".job-chip").forEach(function(c,ci){c.classList.toggle("on",ci===i)});
+  }
+  JOBS.forEach(function(j,i){var b=document.createElement("button");b.type="button";b.className="job-chip"+(i===0?" on":"");b.textContent=j.t;b.addEventListener("click",function(){renderJob(i)});chips.appendChild(b)});
+  renderJob(0);
+  /* FAQ 手風琴 */
+  document.querySelectorAll(".faq-item").forEach(function(it){
+    it.querySelector(".faq-q").addEventListener("click",function(){it.classList.toggle("open")});
+  });
+  /* 價格切換 */
+  var swM=document.getElementById("swM"),swY=document.getElementById("swY");
+  function setBill(yearly){
+    swM.classList.toggle("on",!yearly);swY.classList.toggle("on",yearly);
+    document.getElementById("ztmAmt").textContent=yearly?"990":"99";
+    document.getElementById("ztmPer").textContent=yearly?"年":"月";
+    document.getElementById("ztmNote").textContent=yearly?"每年繳 990 元，省兩個月（約 82 元／月）":"信用卡或 LINE Pay 扣款，每月 99 元";
+    document.getElementById("cashAmt").textContent=yearly?"1200":"120";
+    document.getElementById("cashPer").textContent=yearly?"年":"月";
+    document.getElementById("cashNote").textContent=yearly?"付現每年 1200 元，收款確認後人工開通":"付現每月 120 元，每年 1200 元";
+  }
+  swM.addEventListener("click",function(){setBill(false)});
+  swY.addEventListener("click",function(){setBill(true)});
+  /* 滾動進場 */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  /* 進度條＋回頂 */
+  var prog=document.getElementById("progress"),topBtn=document.getElementById("topBtn");
+  function onScroll(){
+    var h=document.documentElement,s=h.scrollTop,m=h.scrollHeight-h.clientHeight;
+    prog.style.width=(m>0?(s/m*100):0)+"%";
+    topBtn.classList.toggle("show",s>600);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+})();
+</script>
+</body>
+</html>
